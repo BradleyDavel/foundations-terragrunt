@@ -1,0 +1,71 @@
+locals {
+  base_source_url = "${get_repo_root()}//terraform/modules/gcp/cft/terraform-gcp-cft-project"
+  project_vars    = read_terragrunt_config(find_in_parent_folders("project.hcl"))
+  region_vars     = read_terragrunt_config(find_in_parent_folders("region.hcl"))
+}
+
+inputs = {
+  project_id      = local.project_vars.locals.gcp_project_id
+  billing_account = "<billing-account-id>"
+  name            = "project"
+
+  # Optional inputs retain module defaults; the deployment root supplies naming_context.
+  # random_project_id = false
+  # random_project_id_length = null
+  # universe_prefix = ""
+  # org_id = null
+  # domain = ""
+  # svpc_host_project_id = ""
+  # enable_shared_vpc_host_project = false
+  # folder_id = ""
+  # group_name = ""
+  # principal_set = ""
+  # group_role = "roles/editor"
+  # create_project_sa = true
+  # project_sa_name = "project-service-account"
+  # project_sa_description = null
+  # sa_role = ""
+  # activate_apis = ["compute.googleapis.com"]
+  # activate_api_identities = []
+  # usage_bucket_name = ""
+  # usage_bucket_prefix = ""
+  # shared_vpc_subnets = []
+  # labels = {}
+  # bucket_project = ""
+  # bucket_name = ""
+  # bucket_location = "US"
+  # bucket_versioning = false
+  # bucket_labels = {}
+  # bucket_force_destroy = false
+  # bucket_ula = true
+  # bucket_pap = "inherited"
+  # auto_create_network = false
+  # lien = false
+  # disable_services_on_destroy = true
+  # default_service_account = "disable"
+  # disable_dependent_services = true
+  # budget_amount = null
+  # budget_display_name = null
+  # budget_alert_pubsub_topic = null
+  # budget_monitoring_notification_channels = []
+  # budget_alert_spent_percents = [0.5, 0.7, 1.0]
+  # budget_alert_spend_basis = "CURRENT_SPEND"
+  # budget_labels = {}
+  # budget_calendar_period = null
+  # budget_custom_period_start_date = null
+  # budget_custom_period_end_date = null
+  # vpc_service_control_attach_enabled = false
+  # vpc_service_control_attach_dry_run = false
+  # vpc_service_control_perimeter_name = null
+  # vpc_service_control_sleep_duration = "5s"
+  # grant_services_security_admin_role = false
+  # grant_network_role = true
+  # consumer_quotas = []
+  # default_network_tier = ""
+  # essential_contacts = {}
+  # language_tag = "en-US"
+  # tag_binding_values = []
+  # cloud_armor_tier = null
+  # deletion_policy = "PREVENT"
+  # naming_context = {}
+}

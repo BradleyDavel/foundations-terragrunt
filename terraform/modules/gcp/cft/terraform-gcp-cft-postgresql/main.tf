@@ -1,0 +1,82 @@
+# Upstream: https://github.com/terraform-google-modules/terraform-google-sql-db/tree/v28.3.1/modules/postgresql
+# Commit: 6bfb2194e9ff509f63e3e07df7cf1c6c88dd6784
+module "label" {
+  source          = "../../custom/terraform-gcp-label"
+  context         = var.naming_context
+  name            = coalesce(var.name, try(var.naming_context.name, null), "postgresql")
+  labels          = coalesce(var.user_labels, {})
+  id_length_limit = 63
+  include_tenant  = false
+}
+
+module "resource" {
+  source                                   = "../upstream/terraform-google-sql-db/modules/postgresql"
+  count                                    = module.label.enabled ? 1 : 0
+  project_id                               = var.project_id
+  region                                   = var.region
+  name                                     = module.label.id
+  edition                                  = var.edition
+  database_version                         = var.database_version
+  maintenance_version                      = var.maintenance_version
+  availability_type                        = var.availability_type
+  enable_default_db                        = var.enable_default_db
+  db_name                                  = var.db_name
+  enable_default_user                      = var.enable_default_user
+  user_name                                = var.user_name
+  user_password                            = var.user_password
+  root_password                            = var.root_password
+  deletion_protection                      = var.deletion_protection
+  database_flags                           = var.database_flags
+  database_deletion_policy                 = var.database_deletion_policy
+  user_deletion_policy                     = var.user_deletion_policy
+  data_cache_enabled                       = var.data_cache_enabled
+  additional_users                         = var.additional_users
+  additional_databases                     = var.additional_databases
+  master_instance_name                     = var.master_instance_name
+  failover_dr_replica_name                 = var.failover_dr_replica_name
+  instance_type                            = var.instance_type
+  random_instance_name                     = var.random_instance_name
+  tier                                     = var.tier
+  zone                                     = var.zone
+  secondary_zone                           = var.secondary_zone
+  follow_gae_application                   = var.follow_gae_application
+  activation_policy                        = var.activation_policy
+  deletion_protection_enabled              = var.deletion_protection_enabled
+  read_replica_deletion_protection_enabled = var.read_replica_deletion_protection_enabled
+  disk_autoresize                          = var.disk_autoresize
+  disk_autoresize_limit                    = var.disk_autoresize_limit
+  disk_size                                = var.disk_size
+  disk_type                                = var.disk_type
+  pricing_plan                             = var.pricing_plan
+  maintenance_window_day                   = var.maintenance_window_day
+  maintenance_window_hour                  = var.maintenance_window_hour
+  maintenance_window_update_track          = var.maintenance_window_update_track
+  user_labels                              = module.label.labels
+  deny_maintenance_period                  = var.deny_maintenance_period
+  backup_configuration                     = var.backup_configuration
+  final_backup_config                      = var.final_backup_config
+  insights_config                          = var.insights_config
+  password_validation_policy_config        = var.password_validation_policy_config
+  ip_configuration                         = var.ip_configuration
+  read_replicas                            = var.read_replicas
+  read_replica_name_suffix                 = var.read_replica_name_suffix
+  db_charset                               = var.db_charset
+  db_collation                             = var.db_collation
+  iam_users                                = var.iam_users
+  create_timeout                           = var.create_timeout
+  update_timeout                           = var.update_timeout
+  delete_timeout                           = var.delete_timeout
+  encryption_key_name                      = var.encryption_key_name
+  module_depends_on                        = var.module_depends_on
+  read_replica_deletion_protection         = var.read_replica_deletion_protection
+  enable_random_password_special           = var.enable_random_password_special
+  connector_enforcement                    = var.connector_enforcement
+  enable_google_ml_integration             = var.enable_google_ml_integration
+  enable_dataplex_integration              = var.enable_dataplex_integration
+  database_integration_roles               = var.database_integration_roles
+  use_autokey                              = var.use_autokey
+  create_kms_key_handle                    = var.create_kms_key_handle
+  kms_key_handle_name                      = var.kms_key_handle_name
+  retain_backups_on_delete                 = var.retain_backups_on_delete
+  connection_pool_config                   = var.connection_pool_config
+}

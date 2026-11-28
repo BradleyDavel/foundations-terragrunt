@@ -1,0 +1,70 @@
+# Upstream: https://github.com/terraform-google-modules/terraform-google-vm/tree/v15.4.1/modules/instance_template
+# Commit: 781a3a1230d5a06499d3d7af96762302b5d812c6
+module "label" {
+  source          = "../../custom/terraform-gcp-label"
+  context         = var.naming_context
+  name            = coalesce(var.name_prefix, try(var.naming_context.name, null), "instance-template")
+  labels          = coalesce(var.labels, {})
+  id_length_limit = 40
+  include_tenant  = false
+}
+
+module "resource" {
+  source                           = "../upstream/terraform-google-vm/modules/instance_template"
+  count                            = module.label.enabled ? 1 : 0
+  project_id                       = var.project_id
+  region                           = var.region
+  name_prefix                      = module.label.id
+  machine_type                     = var.machine_type
+  spot                             = var.spot
+  description                      = var.description
+  instance_description             = var.instance_description
+  min_cpu_platform                 = var.min_cpu_platform
+  can_ip_forward                   = var.can_ip_forward
+  tags                             = var.tags
+  labels                           = module.label.labels
+  preemptible                      = var.preemptible
+  automatic_restart                = var.automatic_restart
+  maintenance_interval             = var.maintenance_interval
+  on_host_maintenance              = var.on_host_maintenance
+  spot_instance_termination_action = var.spot_instance_termination_action
+  enable_nested_virtualization     = var.enable_nested_virtualization
+  threads_per_core                 = var.threads_per_core
+  resource_policies                = var.resource_policies
+  source_image                     = var.source_image
+  source_image_family              = var.source_image_family
+  source_image_project             = var.source_image_project
+  disk_size_gb                     = var.disk_size_gb
+  disk_type                        = var.disk_type
+  disk_labels                      = var.disk_labels
+  disk_encryption_key              = var.disk_encryption_key
+  auto_delete                      = var.auto_delete
+  additional_disks                 = var.additional_disks
+  disk_resource_policies           = var.disk_resource_policies
+  network                          = var.network
+  subnetwork                       = var.subnetwork
+  subnetwork_project               = var.subnetwork_project
+  network_attachment               = var.network_attachment
+  vlan                             = var.vlan
+  subnets                          = var.subnets
+  network_ip                       = var.network_ip
+  nic_type                         = var.nic_type
+  stack_type                       = var.stack_type
+  additional_networks_str          = var.additional_networks_str
+  additional_networks              = var.additional_networks
+  total_egress_bandwidth_tier      = var.total_egress_bandwidth_tier
+  startup_script                   = var.startup_script
+  metadata                         = var.metadata
+  service_account                  = var.service_account
+  create_service_account           = var.create_service_account
+  service_account_project_roles    = var.service_account_project_roles
+  enable_shielded_vm               = var.enable_shielded_vm
+  shielded_instance_config         = var.shielded_instance_config
+  enable_confidential_vm           = var.enable_confidential_vm
+  confidential_instance_type       = var.confidential_instance_type
+  access_config                    = var.access_config
+  ipv6_access_config               = var.ipv6_access_config
+  gpu                              = var.gpu
+  alias_ip_range                   = var.alias_ip_range
+  resource_manager_tags            = var.resource_manager_tags
+}

@@ -1,0 +1,8 @@
+{
+  "_stub": "Hello World",
+  "foundation_model": "amazon.nova-micro-v1:0",
+  "description": "Hello World",
+  "instruction": "You are a stub agent used for local development and plan validation only.",
+  "session_ttl_seconds": 3600,
+  "allowed_model_arns": ["arn:aws:bedrock:*::foundation-model/*"]
+}

@@ -1,0 +1,75 @@
+# Upstream: https://github.com/terraform-google-modules/terraform-google-project-factory/tree/v18.4.0
+# Commit: eeda8a6ece829ceab899fbb528279bb4cff52ff7
+module "label" {
+  source          = "../../custom/terraform-gcp-label"
+  context         = var.naming_context
+  name            = coalesce(var.name, try(var.naming_context.name, null), "project")
+  labels          = coalesce(var.labels, {})
+  id_length_limit = 30
+  include_tenant  = true
+}
+
+module "resource" {
+  source                                  = "../upstream/terraform-google-project-factory"
+  count                                   = module.label.enabled ? 1 : 0
+  random_project_id                       = var.random_project_id
+  random_project_id_length                = var.random_project_id_length
+  universe_prefix                         = var.universe_prefix
+  org_id                                  = var.org_id
+  domain                                  = var.domain
+  name                                    = module.label.id
+  project_id                              = var.project_id
+  svpc_host_project_id                    = var.svpc_host_project_id
+  enable_shared_vpc_host_project          = var.enable_shared_vpc_host_project
+  billing_account                         = var.billing_account
+  folder_id                               = var.folder_id
+  group_name                              = var.group_name
+  principal_set                           = var.principal_set
+  group_role                              = var.group_role
+  create_project_sa                       = var.create_project_sa
+  project_sa_name                         = var.project_sa_name
+  project_sa_description                  = var.project_sa_description
+  sa_role                                 = var.sa_role
+  activate_apis                           = var.activate_apis
+  activate_api_identities                 = var.activate_api_identities
+  usage_bucket_name                       = var.usage_bucket_name
+  usage_bucket_prefix                     = var.usage_bucket_prefix
+  shared_vpc_subnets                      = var.shared_vpc_subnets
+  labels                                  = module.label.labels
+  bucket_project                          = var.bucket_project
+  bucket_name                             = var.bucket_name
+  bucket_location                         = var.bucket_location
+  bucket_versioning                       = var.bucket_versioning
+  bucket_labels                           = var.bucket_labels
+  bucket_force_destroy                    = var.bucket_force_destroy
+  bucket_ula                              = var.bucket_ula
+  bucket_pap                              = var.bucket_pap
+  auto_create_network                     = var.auto_create_network
+  lien                                    = var.lien
+  disable_services_on_destroy             = var.disable_services_on_destroy
+  default_service_account                 = var.default_service_account
+  disable_dependent_services              = var.disable_dependent_services
+  budget_amount                           = var.budget_amount
+  budget_display_name                     = var.budget_display_name
+  budget_alert_pubsub_topic               = var.budget_alert_pubsub_topic
+  budget_monitoring_notification_channels = var.budget_monitoring_notification_channels
+  budget_alert_spent_percents             = var.budget_alert_spent_percents
+  budget_alert_spend_basis                = var.budget_alert_spend_basis
+  budget_labels                           = var.budget_labels
+  budget_calendar_period                  = var.budget_calendar_period
+  budget_custom_period_start_date         = var.budget_custom_period_start_date
+  budget_custom_period_end_date           = var.budget_custom_period_end_date
+  vpc_service_control_attach_enabled      = var.vpc_service_control_attach_enabled
+  vpc_service_control_attach_dry_run      = var.vpc_service_control_attach_dry_run
+  vpc_service_control_perimeter_name      = var.vpc_service_control_perimeter_name
+  vpc_service_control_sleep_duration      = var.vpc_service_control_sleep_duration
+  grant_services_security_admin_role      = var.grant_services_security_admin_role
+  grant_network_role                      = var.grant_network_role
+  consumer_quotas                         = var.consumer_quotas
+  default_network_tier                    = var.default_network_tier
+  essential_contacts                      = var.essential_contacts
+  language_tag                            = var.language_tag
+  tag_binding_values                      = var.tag_binding_values
+  cloud_armor_tier                        = var.cloud_armor_tier
+  deletion_policy                         = var.deletion_policy
+}

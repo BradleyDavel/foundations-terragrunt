@@ -1,0 +1,71 @@
+# Upstream: https://github.com/oracle-terraform-modules/terraform-oci-oke/tree/v5.5.3/modules/workers
+# Commit: 06c13df0d21df0eef45c38495fd9b2b516de77ac
+module "label" {
+  source          = "../../custom/terraform-oracle-label"
+  context         = var.naming_context
+  name            = coalesce(try(var.naming_context.name, null), "oke-workers")
+  freeform_tags   = coalesce(var.freeform_tags, {})
+  id_length_limit = 63
+  include_tenant  = false
+}
+
+module "resource" {
+  source                            = "../upstream/terraform-oci-oke/modules/workers"
+  count                             = module.label.enabled ? 1 : 0
+  state_id                          = var.state_id
+  compartment_id                    = var.compartment_id
+  tenancy_id                        = var.tenancy_id
+  freeform_tags                     = module.label.tags
+  defined_tags                      = var.defined_tags
+  use_defined_tags                  = var.use_defined_tags
+  tag_namespace                     = var.tag_namespace
+  apiserver_private_host            = var.apiserver_private_host
+  cluster_id                        = var.cluster_id
+  cluster_type                      = var.cluster_type
+  cluster_ca_cert                   = var.cluster_ca_cert
+  cluster_dns                       = var.cluster_dns
+  kubernetes_version                = var.kubernetes_version
+  assign_dns                        = var.assign_dns
+  assign_public_ip                  = var.assign_public_ip
+  cni_type                          = var.cni_type
+  oke_ip_families                   = var.oke_ip_families
+  pod_subnet_id                     = var.pod_subnet_id
+  worker_subnet_id                  = var.worker_subnet_id
+  subnet_ids                        = var.subnet_ids
+  nsg_ids                           = var.nsg_ids
+  worker_pools                      = var.worker_pools
+  worker_pool_mode                  = var.worker_pool_mode
+  worker_pool_size                  = var.worker_pool_size
+  gmc_scale_is_upsize_enabled       = var.gmc_scale_is_upsize_enabled
+  gmc_scale_is_downsize_enabled     = var.gmc_scale_is_downsize_enabled
+  gmc_scale_target_size             = var.gmc_scale_target_size
+  ad_numbers_to_names               = var.ad_numbers_to_names
+  ad_numbers                        = var.ad_numbers
+  image_ids                         = var.image_ids
+  indexed_images                    = var.indexed_images
+  ssh_public_key                    = var.ssh_public_key
+  timezone                          = var.timezone
+  worker_nsg_ids                    = var.worker_nsg_ids
+  pod_nsg_ids                       = var.pod_nsg_ids
+  kubeproxy_mode                    = var.kubeproxy_mode
+  block_volume_type                 = var.block_volume_type
+  node_labels                       = var.node_labels
+  node_metadata                     = var.node_metadata
+  image_id                          = var.image_id
+  image_type                        = var.image_type
+  image_os                          = var.image_os
+  image_os_version                  = var.image_os_version
+  shape                             = var.shape
+  capacity_reservation_id           = var.capacity_reservation_id
+  preemptible_config                = var.preemptible_config
+  cloud_init                        = var.cloud_init
+  disable_default_cloud_init        = var.disable_default_cloud_init
+  volume_kms_key_id                 = var.volume_kms_key_id
+  pv_transit_encryption             = var.pv_transit_encryption
+  max_pods_per_node                 = var.max_pods_per_node
+  legacy_imds_endpoints_disabled    = var.legacy_imds_endpoints_disabled
+  allow_short_container_image_names = var.allow_short_container_image_names
+  platform_config                   = var.platform_config
+  agent_config                      = var.agent_config
+  compute_clusters                  = var.compute_clusters
+}

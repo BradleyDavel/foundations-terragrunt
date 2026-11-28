@@ -1,0 +1,474 @@
+# Copyright 2024 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+apiVersion: blueprints.cloud.google.com/v1alpha1
+kind: BlueprintMetadata
+metadata:
+  name: terraform-google-sql-db-display
+  annotations:
+    config.kubernetes.io/local-config: "true"
+spec:
+  info:
+    title: terraform-google-sql for PostgreSQL
+    source:
+      repo: https://github.com/terraform-google-modules/terraform-google-sql-db.git
+      sourceType: git
+      dir: /modules/postgresql
+  ui:
+    input:
+      variables:
+        activation_policy:
+          name: activation_policy
+          title: Activation Policy
+          enumValueLabels:
+            - label: ALWAYS
+              value: ALWAYS
+            - label: NEVER
+              value: NEVER
+            - label: ON_DEMAND
+              value: ON_DEMAND
+        additional_databases:
+          name: additional_databases
+          title: Additional Databases
+        additional_users:
+          name: additional_users
+          title: Additional Users
+          properties:
+            name:
+              name: name
+              title: User Name
+              regexValidation: ^[a-zA-Z0-9-]{1,16}$
+              validation: User names must be between 1 and 16 characters long and can contain lowercase letters, numbers, and hyphens.
+        availability_type:
+          name: availability_type
+          title: Availability Type
+          level: 1
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value: REGIONAL
+          enumValueLabels:
+            - label: REGIONAL
+              value: REGIONAL
+            - label: ZONAL
+              value: ZONAL
+        backup_configuration:
+          name: backup_configuration
+          title: Backup Configuration
+          level: 1
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value:
+                enabled: true
+                point_in_time_recovery_enabled: true
+          properties:
+            retention_unit:
+              name: retention_unit
+              title: Retention Unit
+        connector_enforcement:
+          name: connector_enforcement
+          title: Connector Enforcement
+          enumValueLabels:
+            - label: REQUIRED
+              value: REQUIRED
+            - label: NOT_REQUIRED
+              value: NOT_REQUIRED
+        create_timeout:
+          name: create_timeout
+          title: Create Timeout
+        data_cache_enabled:
+          name: data_cache_enabled
+          title: Data Cache Enabled
+          level: 1
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value: true
+        database_deletion_policy:
+          name: database_deletion_policy
+          title: Database Deletion Policy
+          level: 1
+          enumValueLabels:
+            - label: DELETE
+              value: DELETE
+            - label: ABANDON
+              value: ABANDON
+        database_flags:
+          name: database_flags
+          title: Database Flags
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value:
+                - name: "cloudsql.iam_authentication"
+                  value: "on"
+        database_integration_roles:
+          name: database_integration_roles
+          title: Database Integration Roles
+        database_version:
+          name: database_version
+          title: Database Version
+          enumValueLabels:
+            - label: POSTGRES_17
+              value: POSTGRES_17
+            - label: POSTGRES_16
+              value: POSTGRES_16
+            - label: POSTGRES_15
+              value: POSTGRES_15
+            - label: POSTGRES_14
+              value: POSTGRES_14
+            - label: POSTGRES_13
+              value: POSTGRES_13
+            - label: POSTGRES_12
+              value: POSTGRES_12
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value: POSTGRES_15
+        db_charset:
+          name: db_charset
+          title: Db Charset
+          regexValidation: ^[A-Z0-9]+$
+          validation: Database charset should contain only uppercase letters and numbers.
+        db_collation:
+          name: db_collation
+          title: Db Collation
+          regexValidation: ^[a-zA-Z0-9_.-]+$
+          validation: Database collation should contain only letters, numbers, underscores, hyphens, and periods.
+        db_name:
+          name: db_name
+          title: Db Name
+          level: 1
+        delete_timeout:
+          name: delete_timeout
+          title: Delete Timeout
+        deletion_protection:
+          name: deletion_protection
+          title: Deletion Protection
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value: false
+        deletion_protection_enabled:
+          name: deletion_protection_enabled
+          title: Deletion Protection Enabled
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value: false
+        deny_maintenance_period:
+          name: deny_maintenance_period
+          title: Deny Maintenance Period
+        disk_autoresize:
+          name: disk_autoresize
+          title: Disk Autoresize
+          level: 1
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value: true
+        disk_autoresize_limit:
+          name: disk_autoresize_limit
+          title: Disk Autoresize Limit
+          level: 1
+        disk_size:
+          name: disk_size
+          title: Disk Size
+          level: 1
+          min: 10
+        disk_type:
+          name: disk_type
+          title: Disk Type
+          level: 1
+          enumValueLabels:
+            - label: PD_SSD
+              value: PD_SSD
+            - label: PD_HDD
+              value: PD_HDD
+            - label: HYPERDISK_BALANCED
+              value: HYPERDISK_BALANCED
+        edition:
+          name: edition
+          title: Edition
+          level: 1
+          enumValueLabels:
+            - label: ENTERPRISE_PLUS
+              value: ENTERPRISE_PLUS
+            - label: ENTERPRISE
+              value: ENTERPRISE
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value: ENTERPRISE_PLUS
+        enable_default_db:
+          name: enable_default_db
+          title: Enable Default Db
+          level: 1
+        enable_default_user:
+          name: enable_default_user
+          title: Enable Default User
+          level: 1
+        enable_google_ml_integration:
+          name: enable_google_ml_integration
+          title: Enable Google Ml Integration
+        enable_dataplex_integration:
+          name: enable_dataplex_integration
+          title: Enable Dataplex Integration
+        enable_random_password_special:
+          name: enable_random_password_special
+          title: Enable Random Password Special
+        encryption_key_name:
+          name: encryption_key_name
+          title: Encryption Key Name
+        follow_gae_application:
+          name: follow_gae_application
+          title: Follow Gae Application
+        iam_users:
+          name: iam_users
+          title: Iam Users
+          properties:
+            email:
+              name: email
+              title: Email
+              regexValidation: "^([a-zA-Z][a-zA-Z0-9_]{0,15}|[a-z0-9._%+-]+@[a-z0-9.-]+.[a-z]{2,})$"
+              validation: Must be a valid email address or a Google service account email.
+            type:
+              name: type
+              title: Type
+              enumValueLabels:
+                - label: BUILT_IN
+                  value: BUILT_IN
+                - label: CLOUD_IAM_USER
+                  value: CLOUD_IAM_USER
+                - label: CLOUD_IAM_SERVICE_ACCOUNT
+                  value: CLOUD_IAM_SERVICE_ACCOUNT
+                - label: CLOUD_IAM_GROUP
+                  value: CLOUD_IAM_GROUP
+                - label: CLOUD_IAM_GROUP_USER
+                  value: CLOUD_IAM_GROUP_USER
+                - label: CLOUD_IAM_GROUP_SERVICE_ACCOUNT
+                  value: CLOUD_IAM_GROUP_SERVICE_ACCOUNT
+        insights_config:
+          name: insights_config
+          title: Insights Config
+          properties:
+            query_plans_per_minute:
+              name: query_plans_per_minute
+              title: Query Plans Per Minute
+              min: 0
+              max: 20
+            query_string_length:
+              name: query_string_length
+              title: Query String Length
+              min: 256
+              max: 4500
+        instance_type:
+          name: instance_type
+          title: Instance Type
+          enumValueLabels:
+            - label: SQL_INSTANCE_TYPE_UNSPECIFIED
+              value: SQL_INSTANCE_TYPE_UNSPECIFIED
+            - label: CLOUD_SQL_INSTANCE
+              value: CLOUD_SQL_INSTANCE
+            - label: ON_PREMISES_INSTANCE
+              value: ON_PREMISES_INSTANCE
+            - label: READ_REPLICA_INSTANCE
+              value: READ_REPLICA_INSTANCE
+        ip_configuration:
+          name: ip_configuration
+          title: Ip Configuration
+          properties:
+            private_network:
+              name: private_network
+              title: private_network
+              subtext: The VPC network used to enable private IP access to the Cloud SQL instance. Cannot be unset once configured.
+              regexValidation: "^(?:http(?:s)?://.+/)?projects/((?:(?:[-a-z0-9]{1,63}.)*(?:[a-z](?:[-a-z0-9]{0,61}[a-z0-9])?):)?(?:[0-9]{1,19}|(?:[a-z0-9](?:[-a-z0-9]{0,61}[a-z0-9])?)))/global/networks/((?:[a-z](?:[-a-z0-9]*[a-z0-9])?))$"
+              validation: Invalid format. Expected a valid Google Cloud network resource name, e.g. projects/{project}/global/networks/{network}.
+            ssl_mode:
+              name: ssl_mode
+              title: Ssl Mode
+              enumValueLabels:
+                - label: ALLOW_UNENCRYPTED_AND_ENCRYPTED
+                  value: ALLOW_UNENCRYPTED_AND_ENCRYPTED
+                - label: ENCRYPTED_ONLY
+                  value: ENCRYPTED_ONLY
+                - label: TRUSTED_CLIENT_CERTIFICATE_REQUIRED
+                  value: TRUSTED_CLIENT_CERTIFICATE_REQUIRED
+            server_ca_mode:
+              name: server_ca_mode
+              title: Server CA Mode
+              enumValueLabels:
+                - label: GOOGLE_MANAGED_INTERNAL_CA
+                  value: GOOGLE_MANAGED_INTERNAL_CA
+                - label: GOOGLE_MANAGED_CAS_CA
+                  value: GOOGLE_MANAGED_CAS_CA
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value:
+                ssl_mode: ENCRYPTED_ONLY
+          level: 1
+        maintenance_window_day:
+          name: maintenance_window_day
+          title: Maintenance Window Day
+          min: 1
+          max: 7
+        maintenance_window_hour:
+          name: maintenance_window_hour
+          title: Maintenance Window Hour
+          min: 0
+          max: 23
+        maintenance_window_update_track:
+          name: maintenance_window_update_track
+          title: Maintenance Window Update Track
+        master_instance_name:
+          name: master_instance_name
+          title: Master Instance Name
+        module_depends_on:
+          name: module_depends_on
+          title: Module Depends On
+        name:
+          name: name
+          title: Name
+          regexValidation: ^[a-z][a-z0-9-]{0,95}[a-z0-9]$
+          validation: Use lowercase letters, numbers, and hyphens. Start with a letter and end with letter/number. Must be 97 characters or fewer.
+        password_validation_policy_config:
+          name: password_validation_policy_config
+          title: Password Validation Policy Config
+          properties:
+            complexity:
+              name: complexity
+              title: complexity
+              enumValueLabels:
+                - label: COMPLEXITY_DEFAULT
+                  value: COMPLEXITY_DEFAULT
+                - label: COMPLEXITY_UNSPECIFIED
+                  value: COMPLEXITY_UNSPECIFIED
+        pricing_plan:
+          name: pricing_plan
+          title: Pricing Plan
+          level: 1
+        project_id:
+          name: project_id
+          title: Project Id
+        random_instance_name:
+          name: random_instance_name
+          title: Random Instance Name
+        read_replica_deletion_protection:
+          name: read_replica_deletion_protection
+          title: Read Replica Deletion Protection
+        read_replica_deletion_protection_enabled:
+          name: read_replica_deletion_protection_enabled
+          title: Read Replica Deletion Protection Enabled
+        read_replica_name_suffix:
+          name: read_replica_name_suffix
+          title: Read Replica Name Suffix
+        read_replicas:
+          name: read_replicas
+          title: Read Replicas
+          properties:
+            name:
+              name: name
+              title: Read Replica Name
+              regexValidation: ^[a-z][a-z0-9-]{0,95}[a-z0-9]$
+              validation: Read replica names must be between 1 and 97 characters long, start with a lowercase letter, and end with a lowercase letter or number. Read replica names can only contain lowercase letters, numbers, and hyphens.
+            edition:
+              name: edition
+              title: Edition
+              enumValueLabels:
+                - label: ENTERPRISE_PLUS
+                  value: ENTERPRISE_PLUS
+                - label: ENTERPRISE
+                  value: ENTERPRISE
+            availability_type:
+              name: availability_type
+              title: Availability Type
+              enumValueLabels:
+                - label: REGIONAL
+                  value: REGIONAL
+                - label: ZONAL
+                  value: ZONAL
+            disk_type:
+              name: disk_type
+              title: Disk Type
+              enumValueLabels:
+                - label: PD_SSD
+                  value: PD_SSD
+                - label: PD_HDD
+                  value: PD_HDD
+            insights_config:
+              name: insights_config
+              title: Insights Config
+              properties:
+                query_plans_per_minute:
+                  name: query_plans_per_minute
+                  title: Query Plans Per Minute
+                  min: 0
+                  max: 20
+                query_string_length:
+                  name: query_string_length
+                  title: Query String Length
+                  min: 256
+                  max: 4500
+            ip_configuration:
+              name: ip_configuration
+              title: Ip Configuration
+              properties:
+                private_network:
+                  name: private_network
+                  title: Private Network
+                  regexValidation: ^(projects/[a-z0-9-]+/)?global/networks/[a-z0-9-]+$
+                  validation: Invalid format. Expected a valid Google Cloud network resource name, e.g. projects/{project}/global/networks/{network}.
+                ssl_mode:
+                  name: ssl_mode
+                  title: Ssl Mode
+                  enumValueLabels:
+                    - label: ALLOW_UNENCRYPTED_AND_ENCRYPTED
+                      value: ALLOW_UNENCRYPTED_AND_ENCRYPTED
+                    - label: ENCRYPTED_ONLY
+                      value: ENCRYPTED_ONLY
+                    - label: TRUSTED_CLIENT_CERTIFICATE_REQUIRED
+                      value: TRUSTED_CLIENT_CERTIFICATE_REQUIRED
+        region:
+          name: region
+          title: Region
+          level: 1
+        root_password:
+          name: root_password
+          title: Root Password
+          level: 1
+        secondary_zone:
+          name: secondary_zone
+          title: Secondary Zone
+        tier:
+          name: tier
+          title: Tier
+          level: 1
+          altDefaults:
+            - type: ALTERNATE_TYPE_DC
+              value: db-perf-optimized-N-8
+        update_timeout:
+          name: update_timeout
+          title: Update Timeout
+        user_deletion_policy:
+          name: user_deletion_policy
+          title: User Deletion Policy
+        user_labels:
+          name: user_labels
+          title: User Labels
+        user_name:
+          name: user_name
+          title: User Name
+          level: 1
+          regexValidation: ^[a-zA-Z0-9-]{1,16}$
+          validation: User names must be between 1 and 16 characters long and can contain lowercase letters, numbers, and hyphens.
+        user_password:
+          name: user_password
+          title: User Password
+          level: 1
+        zone:
+          name: zone
+          title: Zone
+          level: 1

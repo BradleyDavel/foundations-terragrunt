@@ -1,0 +1,86 @@
+# Upstream: https://github.com/Azure/terraform-azurerm-avm-res-app-managedenvironment/tree/v0.6.0
+# Commit: c6709095a923c7c3d1fb54da0d43cb56d95b731e
+module "label" {
+  source          = "../../custom/terraform-azure-label"
+  context         = var.context
+  name            = coalesce(var.name, try(var.context.name, null), "container-app-environment")
+  tags            = coalesce(var.tags, {})
+  id_length_limit = 60
+}
+
+module "resource" {
+  source                                       = "./upstream"
+  count                                        = module.label.enabled ? 1 : 0
+  certificates                                 = var.certificates
+  dapr_components                              = var.dapr_components
+  dapr_subscriptions                           = var.dapr_subscriptions
+  dot_net_components                           = var.dot_net_components
+  http_route_configs                           = var.http_route_configs
+  java_components                              = var.java_components
+  maintenance_configurations                   = var.maintenance_configurations
+  managed_certificates                         = var.managed_certificates
+  storages                                     = var.storages
+  location                                     = var.location
+  name                                         = module.label.id
+  resource_group_name                          = var.resource_group_name
+  app_insights_configuration                   = var.app_insights_configuration
+  app_logs_configuration                       = var.app_logs_configuration
+  availability_zones                           = var.availability_zones
+  certificate_password                         = var.certificate_password
+  certificate_password_version                 = var.certificate_password_version
+  certificate_value                            = var.certificate_value
+  certificate_value_version                    = var.certificate_value_version
+  connection_string                            = var.connection_string
+  connection_string_version                    = var.connection_string_version
+  custom_domain_certificate_key_vault_identity = var.custom_domain_certificate_key_vault_identity
+  custom_domain_certificate_key_vault_url      = var.custom_domain_certificate_key_vault_url
+  custom_domain_certificate_password           = var.custom_domain_certificate_password
+  custom_domain_certificate_value              = var.custom_domain_certificate_value
+  custom_domain_configuration                  = var.custom_domain_configuration
+  custom_domain_dns_suffix                     = var.custom_domain_dns_suffix
+  dapr_ai_connection_string                    = var.dapr_ai_connection_string
+  dapr_ai_connection_string_version            = var.dapr_ai_connection_string_version
+  dapr_ai_instrumentation_key                  = var.dapr_ai_instrumentation_key
+  dapr_ai_instrumentation_key_version          = var.dapr_ai_instrumentation_key_version
+  dapr_application_insights_connection_string  = var.dapr_application_insights_connection_string
+  dapr_configuration                           = var.dapr_configuration
+  diagnostic_settings                          = var.diagnostic_settings
+  disk_encryption_configuration                = var.disk_encryption_configuration
+  enable_telemetry                             = var.enable_telemetry
+  ignore_body_changes                          = var.ignore_body_changes
+  infrastructure_resource_group                = var.infrastructure_resource_group
+  infrastructure_resource_group_name           = var.infrastructure_resource_group_name
+  infrastructure_subnet_id                     = var.infrastructure_subnet_id
+  ingress_configuration                        = var.ingress_configuration
+  internal_load_balancer_enabled               = var.internal_load_balancer_enabled
+  keda_configuration                           = var.keda_configuration
+  key                                          = var.key
+  key_version                                  = var.key_version
+  kind                                         = var.kind
+  lock                                         = var.lock
+  log_analytics_workspace                      = var.log_analytics_workspace
+  log_analytics_workspace_customer_id          = var.log_analytics_workspace_customer_id
+  log_analytics_workspace_destination          = var.log_analytics_workspace_destination
+  log_analytics_workspace_primary_shared_key   = var.log_analytics_workspace_primary_shared_key
+  managed_identities                           = var.managed_identities
+  open_telemetry_configuration                 = var.open_telemetry_configuration
+  parent_id                                    = var.parent_id
+  peer_authentication                          = var.peer_authentication
+  peer_authentication_enabled                  = var.peer_authentication_enabled
+  peer_traffic_configuration                   = var.peer_traffic_configuration
+  peer_traffic_encryption_enabled              = var.peer_traffic_encryption_enabled
+  public_network_access                        = var.public_network_access
+  public_network_access_enabled                = var.public_network_access_enabled
+  resource_types                               = var.resource_types
+  retry                                        = var.retry
+  role_assignments                             = var.role_assignments
+  shared_key                                   = var.shared_key
+  shared_key_version                           = var.shared_key_version
+  tags                                         = module.label.tags
+  timeouts                                     = var.timeouts
+  vnet_configuration                           = var.vnet_configuration
+  workload_profile                             = var.workload_profile
+  workload_profiles                            = var.workload_profiles
+  zone_redundancy_enabled                      = var.zone_redundancy_enabled
+  zone_redundant                               = var.zone_redundant
+}

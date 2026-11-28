@@ -1,0 +1,10 @@
+{
+  "_stub": "Hello World",
+  "description": "Hello World",
+  "model_id": "eu.anthropic.claude-sonnet-4-6",
+  "input_variables": [],
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 256,
+  "template": "Hello World"
+}

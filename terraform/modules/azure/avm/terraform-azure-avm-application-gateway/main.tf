@@ -1,0 +1,64 @@
+module "label" {
+  source          = "../../custom/terraform-azure-label"
+  context         = var.context
+  name            = var.name
+  tags            = coalesce(var.tags, {})
+  id_length_limit = 80
+  delimiter       = "-"
+  include_tenant  = false
+}
+
+module "resource" {
+  source                                  = "./upstream"
+  count                                   = module.label.enabled ? 1 : 0
+  parent_id                               = var.parent_id
+  authentication_certificates             = var.authentication_certificates
+  autoscale_configuration                 = var.autoscale_configuration
+  backend_address_pools                   = var.backend_address_pools
+  backend_http_settings_collection        = var.backend_http_settings_collection
+  backend_settings_collection             = var.backend_settings_collection
+  custom_error_configurations             = var.custom_error_configurations
+  enable_fips                             = var.enable_fips
+  enable_http2                            = var.enable_http2
+  entra_jwt_validation_configs            = var.entra_jwt_validation_configs
+  firewall_policy                         = var.firewall_policy
+  force_firewall_policy_association       = var.force_firewall_policy_association
+  frontend_ip_configurations              = var.frontend_ip_configurations
+  frontend_ports                          = var.frontend_ports
+  gateway_ip_configurations               = var.gateway_ip_configurations
+  global_configuration                    = var.global_configuration
+  http_listeners                          = var.http_listeners
+  listeners                               = var.listeners
+  load_distribution_policies              = var.load_distribution_policies
+  private_link_configurations             = var.private_link_configurations
+  probes                                  = var.probes
+  redirect_configurations                 = var.redirect_configurations
+  request_routing_rules                   = var.request_routing_rules
+  rewrite_rule_sets                       = var.rewrite_rule_sets
+  routing_rules                           = var.routing_rules
+  sku                                     = var.sku
+  ssl_certificates                        = var.ssl_certificates
+  ssl_policy                              = var.ssl_policy
+  ssl_profiles                            = var.ssl_profiles
+  trusted_client_certificates             = var.trusted_client_certificates
+  trusted_root_certificates               = var.trusted_root_certificates
+  url_path_maps                           = var.url_path_maps
+  web_application_firewall_configuration  = var.web_application_firewall_configuration
+  zones                                   = var.zones
+  ignore_body_changes                     = var.ignore_body_changes
+  resource_types                          = var.resource_types
+  retry                                   = var.retry
+  timeouts                                = var.timeouts
+  public_ip_addresses                     = var.public_ip_addresses
+  location                                = var.location
+  name                                    = module.label.id
+  customer_managed_key                    = var.customer_managed_key
+  diagnostic_settings                     = var.diagnostic_settings
+  enable_telemetry                        = var.enable_telemetry
+  lock                                    = var.lock
+  managed_identities                      = var.managed_identities
+  private_endpoints                       = var.private_endpoints
+  private_endpoints_manage_dns_zone_group = var.private_endpoints_manage_dns_zone_group
+  role_assignments                        = var.role_assignments
+  tags                                    = module.label.tags
+}

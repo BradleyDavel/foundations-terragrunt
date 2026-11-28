@@ -1,0 +1,36 @@
+variable "projects" {
+  description = "Projects list to add the IAM policies/bindings"
+  default     = []
+  type        = list(string)
+}
+
+variable "mode" {
+  description = "Mode for adding the IAM policies/bindings, additive and authoritative"
+  type        = string
+  default     = "additive"
+}
+
+variable "bindings" {
+  description = "Map of role (key) and list of members (value) to add the IAM policies/bindings"
+  type        = map(list(string))
+  default     = {}
+}
+
+variable "conditional_bindings" {
+  description = "List of maps of role and respective conditions, and the members to add the IAM policies/bindings"
+  type = list(object({
+    role        = string
+    title       = string
+    description = string
+    expression  = string
+    members     = list(string)
+  }))
+  default = []
+}
+
+variable "naming_context" {
+  description = "Cloud Posse naming context. Native context inputs remain available separately. Set enabled=false to skip this module."
+  type        = any
+  default     = {}
+  nullable    = false
+}
