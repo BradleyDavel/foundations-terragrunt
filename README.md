@@ -1,4 +1,23 @@
-# Terragrunt Environment
+<p align="center">
+  <img src="docs/assets/foundations-brick.webp" width="148" alt="Foundations">
+</p>
+
+<h1 align="center">FOUNDATIONS · Terragrunt</h1>
+
+<p align="center">Reusable cloud infrastructure for AWS, Azure, Google Cloud, and Oracle Cloud.</p>
+
+<p align="center">
+  <a href="#set-up-the-repository"><img src="https://img.shields.io/badge/IaC-Terragrunt-5730bd?style=flat-square" alt="Infrastructure as code · Terragrunt"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="docs/README.es.md">Español</a> &nbsp;·&nbsp; <a href="docs/README.fr.md">Français</a> &nbsp;·&nbsp; <a href="docs/README.pt-BR.md">Português (Brasil)</a> &nbsp;·&nbsp; <a href="docs/README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="#set-up-the-repository">Set up the repository</a> &nbsp;·&nbsp; <a href="#repository-structure">Repository structure</a> &nbsp;·&nbsp; <a href="#contributing">Contributing</a>
+</p>
 
 This repository contains reusable infrastructure modules and Terragrunt configuration.
 It groups deployments by account, region, product and environment.
@@ -468,3 +487,7 @@ Set the required cloud identities and deployment settings for your organization.
 Optional common inputs appear as comments with their module defaults.
 Replace cloud identities before planning or initializing state.
 Replace shared state storage settings and external VPN settings too.
+
+## Contributing
+
+Pull requests are welcome. Describe what changes and how you verified it. [Browse pull requests and start a new one](https://github.com/BradleyDavel/foundations-terragrunt/pulls).
